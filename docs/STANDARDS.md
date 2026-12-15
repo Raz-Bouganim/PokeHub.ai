@@ -1,6 +1,6 @@
-# PokeHub — coding standards
+# Promptopolis — coding standards
 
-How we build **PokeHub itself** in this repo. Not about the agents the app spawns
+How we build **Promptopolis itself** in this repo. Not about the agents the app spawns
 at runtime — this is the contributor guide for the codebase.
 
 `VISION.md` is the spec, `CLAUDE.md` the always-on rules, `PROGRESS.md` the
@@ -11,7 +11,7 @@ It changes only when a convention actually changes — not for status or notes.
 coupling, naming, errors — live in the repo's `coding-standards` skill
 (`.claude/skills/coding-standards/rules.md`, vendored from the global
 `~/.claude/CLAUDE.md`), and apply here unedited.** This file records only what
-is *specific to PokeHub*, or where PokeHub deliberately differs. Where the two
+is *specific to Promptopolis*, or where Promptopolis deliberately differs. Where the two
 conflict, this file wins. Run `/standards-review` before a commit.
 
 ---
@@ -51,7 +51,7 @@ shared/    IPC channel names + permission types. importable by any side.
 
 ---
 
-## 2. PokeHub's pattern map
+## 2. Promptopolis's pattern map
 
 **This is the map the global rules point at.** Before introducing any pattern,
 reuse the instance already here rather than adding a second mechanism for the
@@ -64,7 +64,7 @@ same job:
 | Boundary adapter | `agent/translate.ts`, `summarizeToolOutput` |
 | Observer / one-way feed | `onAgentEvent`, `onPermissionAsk` → `useWorld` |
 | Factory → opaque handle | `spawnAgent()` → `AgentHandle` (`followUp`, `stop`) |
-| Facade | `PokeHubBridge` over raw IPC |
+| Facade | `PromptopolisBridge` over raw IPC |
 
 **Two deliberate exceptions, with rationale recorded so they're not "simplified" away:**
 
@@ -88,7 +88,7 @@ determinism). One injected instance in `main/` is allowed.
 
 ## 3. File organization
 
-Size and one-export-per-file are global (§2). PokeHub specifics:
+Size and one-export-per-file are global (§2). Promptopolis specifics:
 
 - **File names:** `kebab-case.ts` for modules (`event-log.ts`, `use-world.ts`,
   `bash-guard.ts`). `PascalCase.tsx` for React components.
@@ -111,7 +111,7 @@ Size and one-export-per-file are global (§2). PokeHub specifics:
 
 Follows the global TypeScript reference as-is (`strict` + every current flag,
 no `any`, no `enum`, discriminated unions, `interface` for shapes / `type` for
-unions, explicit return types on exports). One PokeHub emphasis:
+unions, explicit return types on exports). One Promptopolis emphasis:
 
 - **`core/` types are deeply `readonly`** — every field `readonly`, lists as
   `readonly T[]`. The compiler enforces "the reducer never mutates"; the code
@@ -122,7 +122,7 @@ unions, explicit return types on exports). One PokeHub emphasis:
 
 ## 5. Naming
 
-Global naming rules apply. PokeHub-specific conventions:
+Global naming rules apply. Promptopolis-specific conventions:
 
 | Thing | Convention | Example |
 |---|---|---|
@@ -135,7 +135,7 @@ Global naming rules apply. PokeHub-specific conventions:
 ## 6. React & the renderer
 
 Global React rules apply (components render / hooks decide, CSS Modules, ~80-line
-split, named `FooProps`). PokeHub specifics:
+split, named `FooProps`). Promptopolis specifics:
 
 - Derived-from-world-state values are **`core/` selectors** — pure, testable, and
   callable from tests without React. Not `useMemo` in a component.
@@ -165,7 +165,7 @@ split, named `FooProps`). PokeHub specifics:
 ## 8. Error handling
 
 Global error rules apply (typed results for expected failures, throw only for
-"should never happen", never swallow). PokeHub's boundaries and one hard rule:
+"should never happen", never swallow). Promptopolis's boundaries and one hard rule:
 
 - **Validate and throw only at these boundaries:** IPC handlers in `main/`,
   `session.ts`, the event-log write stream, `preload/`.
@@ -174,14 +174,14 @@ Global error rules apply (typed results for expected failures, throw only for
   from crashing on events added later.
 - Unexpected errors bubble to the nearest boundary and are logged there
   (`console.error` in `main`, the `EventLog` error handler for write failures).
-- The renderer degrades rather than crashes: no `window.pokehub` → empty,
+- The renderer degrades rather than crashes: no `window.promptopolis` → empty,
   warned, alive world.
 
 ---
 
 ## 9. Comments & docs
 
-§1 is the policy, including the length budget. Two PokeHub additions:
+§1 is the policy, including the length budget. Two Promptopolis additions:
 
 - **Module header** — §1 allows one line for an invariant. Ours are: "only place that
   imports Electron", the reducer's purity. Not a description of the file's topic.

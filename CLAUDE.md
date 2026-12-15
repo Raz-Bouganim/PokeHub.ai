@@ -1,8 +1,8 @@
-# Promptopolis (formerly PokeHub)
+# Promptopolis
 
 Desktop app that drives the user's own installed Claude Code and renders parallel agents
 as a Pokemon-style map. The product name is **Promptopolis**; use it in anything user-facing.
-Older code, docs and the repo name may still say PokeHub.
+Older history (PROGRESS entries, old logs) still says PokeHub, its earlier name.
 
 - Full spec: `VISION.md`. Read it before any design decision (not loaded automatically).
 - How we write code here: before any code change, read `docs/STANDARDS.md` and load the
@@ -13,7 +13,7 @@ Older code, docs and the repo name may still say PokeHub.
 1. **Every game element encodes real state.** No decoration that could be mistaken for
    information. Reject any visual not backed by a real event or number.
 2. **Don't invent storage for what Claude Code already stores.** Roster = `.claude/agents/*.md`.
-   Projects = Claude Code's own history. Sessions = its session IDs. PokeHub is a lens, not a silo.
+   Projects = Claude Code's own history. Sessions = its session IDs. Promptopolis is a lens, not a silo.
 
 ## Architecture (non-negotiable)
 - `claude` child processes -> stream-json -> append-only event log (a FILE on disk, written by
@@ -37,9 +37,9 @@ after the spike.
 - All art original or CC0. No Nintendo assets, names or fonts.
 
 ## Current phase
-**Between phases.** Phases 0-2 (spike, Legibility, Parallel) are done. Next: finish the
-Promptopolis rename, then **Phase 3 — World** (character creation, real art, progression,
-building states, replay scrub). Pick the task with the user via `/kickoff`.
+**Between phases.** Phases 0-2 (spike, Legibility, Parallel) are done. Next: **Phase 3 —
+World** (character creation, real art, progression, building states, replay scrub). Pick the
+task with the user via `/kickoff`.
 
 ## Session hygiene
 - `/kickoff` at the start of a session, `/wrap-up` at the end.

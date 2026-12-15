@@ -3,8 +3,8 @@
  * base look of native form controls. Everything else is a co-located
  * `*.module.css` next to its component.
  *
- * Phase 3 does the real visual pass — these values are placeholders, but they
- * live in one place so that pass is a token edit, not a hunt.
+ * Colors follow the Promptopolis palette (Harbor Teal, Postcard, Mustard, Brick,
+ * Moss) on a dark ground. Phase 3 does the real visual pass as a token edit here.
  */
 
 :root {
@@ -12,37 +12,37 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
 
-  --bg: #0f1020;
-  --panel-bg: #16172b;
-  --surface-bg: #1a1b30;
-  --surface-sunken: #0c0d1c;
-  --selected-bg: #1b1c34;
+  --bg: #13201f;
+  --panel-bg: #182826;
+  --surface-bg: #1c2e2c;
+  --surface-sunken: #0e1918;
+  --selected-bg: #21363a;
 
-  --border-subtle: #2a2b45;
-  --border: #333457;
-  --border-strong: #4a4d8f;
-  --border-focus: #3d3f66;
-  --accent: #6b6ecb;
+  --border-subtle: #2a3d3a;
+  --border: #34504c;
+  --border-strong: #3f8a83;
+  --border-focus: #3b5c58;
+  --accent: #4fa39a;
 
-  --fg: #d7d9e8;
-  --fg-bright: #c8cbe8;
-  --fg-heading: #b9bce4;
-  --fg-dim: #8a8db5;
-  --fg-muted: #6a6d95;
-  --fg-quote: #a9ace0;
+  --fg: #e6e0d0;
+  --fg-bright: #efe8d6;
+  --fg-heading: #f6eedc;
+  --fg-dim: #a9a291;
+  --fg-muted: #7d776a;
+  --fg-quote: #d9cfb4;
 
-  --status-ok: #7fd7a5;
-  --status-warn: #ffcf5c;
-  --status-bad: #ff7a7a;
-  --status-idle: #8f97d8;
-  --status-active: #9aa0d8;
+  --status-ok: #8cc46e;
+  --status-warn: #e3b23c;
+  --status-bad: #e0714a;
+  --status-idle: #8fb5b0;
+  --status-active: #a7cfc9;
 
-  --journal-read: #6f9fd8;
-  --journal-write: #d8a05c;
+  --journal-read: #7fb5b0;
+  --journal-write: #e3a05c;
 
-  --btn-bg: #2d2f5c;
-  --btn-bg-hover: #3a3d75;
-  --btn-border: #4a4d8f;
+  --btn-bg: #24403c;
+  --btn-bg-hover: #2f6f6a;
+  --btn-border: #3f8a83;
 }
 
 * {

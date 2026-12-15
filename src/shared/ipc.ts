@@ -3,7 +3,7 @@
  * payloads stay in one place.
  */
 
-import type { PokeHubEvent } from "../core/events.ts";
+import type { PromptopolisEvent } from "../core/events.ts";
 import type { PermissionAsk, PermissionDecision } from "./permissions.ts";
 
 export type { PermissionAsk, PermissionDecision };
@@ -57,7 +57,7 @@ export const IPC = {
   followUpAgent: "agent:followup",
   /** renderer -> main, invoke: returns every event from every known session log */
   worldSnapshot: "world:snapshot",
-  /** main -> renderer, send: one PokeHubEvent */
+  /** main -> renderer, send: one PromptopolisEvent */
   agentEvent: "agent:event",
   /** main -> renderer, send: PermissionAskEnvelope */
   permissionAsk: "permission:ask",
@@ -70,16 +70,16 @@ export const IPC = {
   permissionAnswer: "permission:answer",
 } as const;
 
-/** Shape exposed on `window.pokehub` by the preload script. */
-export interface PokeHubBridge {
+/** Shape exposed on `window.promptopolis` by the preload script. */
+export interface PromptopolisBridge {
   spawnAgent(req: SpawnRequest): Promise<SpawnResult>;
   stopAgent(agentId: string): void;
   /** Resume a live/idle agent's session with another user turn. */
   followUpAgent(req: FollowUpRequest): Promise<FollowUpResult>;
   /** Replay source: fold this through the reducer on mount so the world
    *  survives a renderer reload. */
-  worldSnapshot(): Promise<PokeHubEvent[]>;
-  onAgentEvent(handler: (event: PokeHubEvent) => void): () => void;
+  worldSnapshot(): Promise<PromptopolisEvent[]>;
+  onAgentEvent(handler: (event: PromptopolisEvent) => void): () => void;
   onPermissionAsk(handler: (envelope: PermissionAskEnvelope) => void): () => void;
   answerPermission(answer: PermissionAnswer): void;
 }

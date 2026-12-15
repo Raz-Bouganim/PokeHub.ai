@@ -16,7 +16,7 @@
 
 import { createWriteStream, mkdirSync, type WriteStream } from "node:fs";
 import { dirname } from "node:path";
-import { SCHEMA_VERSION, type PokeHubEvent } from "../core/events.ts";
+import { SCHEMA_VERSION, type PromptopolisEvent } from "../core/events.ts";
 import { serializeEvent } from "../core/log.ts";
 import type { EventDraft } from "./translate.ts";
 
@@ -44,13 +44,13 @@ export class EventLog {
 
   /** Append one event. Returns the finished event (with seq/ts) for callers
    *  that want to feed it straight into a live reducer. */
-  append(draft: EventDraft): PokeHubEvent {
+  append(draft: EventDraft): PromptopolisEvent {
     const event = {
       ...draft,
       v: SCHEMA_VERSION,
       seq: ++this.seq,
       ts: new Date().toISOString(),
-    } as PokeHubEvent;
+    } as PromptopolisEvent;
     // If the stream has already errored/closed, keep numbering and hand the
     // event back for the live feed, but don't throw trying to persist it.
     if (this.stream.writable) this.stream.write(serializeEvent(event));

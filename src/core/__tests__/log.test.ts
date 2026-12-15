@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { PokeHubEvent } from "../events.ts";
+import type { PromptopolisEvent } from "../events.ts";
 import { parseLog, serializeEvent } from "../log.ts";
 
-const sample: PokeHubEvent[] = [
+const sample: PromptopolisEvent[] = [
   {
     v: 1,
     seq: 1,

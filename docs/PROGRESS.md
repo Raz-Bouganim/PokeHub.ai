@@ -1,19 +1,19 @@
-# Promptopolis (PokeHub) — progress
+# Promptopolis — progress
 
 Running record between sessions. `/kickoff` reads this, `/wrap-up` updates it.
 The spec is `VISION.md`. The always-on rules are `CLAUDE.md`.
 
 ## Next up
 
-**Phases 0, 1, 1.5 and 2 are merged.** Project stabilized 2026-12-15 (see Done). CI must be
-green to merge into `main` (ruleset). `docs/STANDARDS.md` is the code-conventions authority;
-keep `npm run check` green before every commit.
+**Phases 0, 1, 1.5 and 2 are merged; the app is rebranded to Promptopolis** (PR #8 —
+code identifiers `PromptopolisEvent` / `PromptopolisBridge` / `window.promptopolis`, package
+name, window title, icon, favicon, color tokens). Older entries keep the name PokeHub. CI must
+be green to merge into `main` (ruleset). `docs/STANDARDS.md` is the code-conventions
+authority; keep `npm run check` green before every commit.
 
-**START HERE next session:** two candidates, ask Raz which first —
-1. **Rename PokeHub → Promptopolis** across code, package name, window title, docs and the
-   GitHub repo (README already done). Own PR.
-2. **Phase 3** (World: character creation, real art, progression, building states, replay
-   scrub). Art direction now follows the new name. Propose a task and wait for a go.
+**START HERE next session:** **Phase 3** (World: character creation, real art, progression,
+building states, replay scrub). Art direction follows the Promptopolis brand (Horizon P logo +
+palette, PR #8). Propose a task and wait for a go.
 
 Other open follow-ups: Agent SDK 0.3.306 → current (own PR, verify with a real `npm run
 spike`); Electron hardening (`sandbox: false` in `main/index.ts`, add `setWindowOpenHandler` +
@@ -86,9 +86,10 @@ _Newest first, one line each. Full detail for everything up to 2026-09-11 is in
   Dependabot (weekly, grouped, majors ignored, Agent SDK separate), npm audit 13 → 0, Electron
   45.0 → 45.7, Node pinned (`.nvmrc`, `engines`), README. Repo settings: Dependabot alerts +
   security updates, secret scanning + push protection, "Protect main" ruleset (PR + both CI
-  jobs). Product renamed **Promptopolis** (README only so far). Claude setup PR: CLAUDE.md no
+  jobs). Rebranded to **Promptopolis** (PR #8). Claude setup PR #9: CLAUDE.md no
   longer `@`-imports VISION/STANDARDS, commands moved to `.claude/skills/`, shared
-  `.claude/settings.json`, this file trimmed.
+  `.claude/settings.json`, coding-standards + standards-review skills vendored into the repo,
+  this file trimmed.
 - **2026-10-21** — Dependency security upgrade (PR #3): Electron 33 → 45, electron-vite 2 → 6,
   Vitest 2 → 5, Vite 8; `postinstall` runs `install-electron`.
 - **2026-09-11** — Phase 2 (Parallel) merged (PR #2): subagent tethering, town overview,

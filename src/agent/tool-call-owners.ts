@@ -3,7 +3,7 @@
 // `translate` has already attributed every `tool.started` to the right sprite,
 // so indexing those drafts as they're logged is enough.
 
-import type { PokeHubEvent } from "../core/events.ts";
+import type { PromptopolisEvent } from "../core/events.ts";
 
 export interface Owner {
   readonly id: string;
@@ -12,7 +12,7 @@ export interface Owner {
 
 export interface ToolCallOwners {
   /** Feed every event as it is appended to the log. */
-  track: (event: PokeHubEvent) => void;
+  track: (event: PromptopolisEvent) => void;
   /** The sprite that made `toolUseId`; the root when it isn't a subagent's. */
   resolve: (toolUseId: string) => Owner;
 }

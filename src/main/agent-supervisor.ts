@@ -13,7 +13,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnAgent, type AgentHandle } from "../agent/session.ts";
-import type { PokeHubEvent } from "../core/events.ts";
+import type { PromptopolisEvent } from "../core/events.ts";
 import { parseLog } from "../core/log.ts";
 import type { PermissionDecision } from "../shared/permissions.ts";
 import type { FollowUpResult, SpawnRequest, SpawnResult } from "../shared/ipc.ts";
@@ -79,7 +79,7 @@ export class AgentSupervisor {
       cwd: normalizeCwd(req.cwd),
       prompt: req.prompt,
       logPath,
-      onEvent: (event: PokeHubEvent) => {
+      onEvent: (event: PromptopolisEvent) => {
         this.hooks.send(this.hooks.agentEventChannel, event);
         if (event.kind === "agent.exited") {
           this.resolveAsksForAgent(event.agentId, "refuse");
@@ -167,8 +167,8 @@ export class AgentSupervisor {
    * @returns the concatenated events (order across logs does not matter — de-dup
    *          is per agent)
    */
-  snapshot(): PokeHubEvent[] {
-    const all: PokeHubEvent[] = [];
+  snapshot(): PromptopolisEvent[] {
+    const all: PromptopolisEvent[] = [];
     for (const handle of this.agents.values()) {
       try {
         all.push(...parseLog(readFileSync(handle.logPath, "utf8")));

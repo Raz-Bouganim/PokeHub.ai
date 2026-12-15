@@ -24,8 +24,8 @@ export function usePermissionQueue(): PermissionQueue {
   const [queue, setQueue] = useState<PermissionAskEnvelope[]>([]);
 
   useEffect(() => {
-    if (!window.pokehub) return;
-    return window.pokehub.onPermissionAsk((envelope) => {
+    if (!window.promptopolis) return;
+    return window.promptopolis.onPermissionAsk((envelope) => {
       setQueue((q) => [...q, envelope]);
     });
   }, []);
@@ -34,7 +34,7 @@ export function usePermissionQueue(): PermissionQueue {
 
   const answer = (decision: PermissionDecision): void => {
     if (!current) return;
-    window.pokehub.answerPermission({ id: current.id, decision });
+    window.promptopolis.answerPermission({ id: current.id, decision });
     setQueue((q) => q.slice(1));
   };
 

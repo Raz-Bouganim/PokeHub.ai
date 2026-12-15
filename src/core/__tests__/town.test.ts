@@ -1,19 +1,22 @@
 import { describe, expect, it } from "vitest";
-import type { PokeHubEvent } from "../events.ts";
+import type { PromptopolisEvent } from "../events.ts";
 import { reduce } from "../reducer.ts";
 import { townBuildings } from "../town.ts";
 import { initialWorld, type WorldState } from "../world.ts";
 
 function ev(
-  fields: { seq: number; agentId: string; kind: PokeHubEvent["kind"] } & Record<string, unknown>,
-): PokeHubEvent {
+  fields: { seq: number; agentId: string; kind: PromptopolisEvent["kind"] } & Record<
+    string,
+    unknown
+  >,
+): PromptopolisEvent {
   return {
     v: 1,
     ts: `2026-09-08T10:00:${String(fields.seq).padStart(2, "0")}.000Z`,
     source: "agent",
     sessionId: null,
     ...fields,
-  } as unknown as PokeHubEvent;
+  } as unknown as PromptopolisEvent;
 }
 
 function spawn(
@@ -21,7 +24,7 @@ function spawn(
   id: string,
   cwd: string,
   extra: Record<string, unknown> = {},
-): PokeHubEvent {
+): PromptopolisEvent {
   return ev({
     seq,
     agentId: id,
@@ -33,7 +36,7 @@ function spawn(
   });
 }
 
-function world(...events: PokeHubEvent[]): WorldState {
+function world(...events: PromptopolisEvent[]): WorldState {
   let w = initialWorld();
   for (const e of events) w = reduce(w, e);
   return w;

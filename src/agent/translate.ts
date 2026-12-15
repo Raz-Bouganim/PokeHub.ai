@@ -1,5 +1,5 @@
 /**
- * Pure translation: one SDK stream message -> zero or more PokeHub event drafts.
+ * Pure translation: one SDK stream message -> zero or more Promptopolis event drafts.
  *
  * "Draft" = the event without `v`, `seq`, `ts`. The writer (`event-log.ts`) stamps
  * those, because sequence and wall-clock are its job, not the translator's. This
@@ -15,13 +15,13 @@
  * exits it.
  */
 
-import type { PokeHubEvent, RateLimitStatus, RateLimitWindow } from "../core/events.ts";
+import type { PromptopolisEvent, RateLimitStatus, RateLimitWindow } from "../core/events.ts";
 import { bubbleLine } from "../core/text/bubble-line.ts";
 import { summarizeToolOutput } from "../core/text/summarize-tool-output.ts";
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
-export type EventDraft = DistributiveOmit<PokeHubEvent, "v" | "seq" | "ts">;
+export type EventDraft = DistributiveOmit<PromptopolisEvent, "v" | "seq" | "ts">;
 
 /** Minimal shape of the SDK messages we consume. The SDK's own types are far
  *  wider; we narrow to what Phase 0 needs and ignore the rest. */
@@ -80,7 +80,7 @@ function contentBlocks(msg: SdkMessageLike): ContentBlock[] {
   return Array.isArray(c) ? c : [];
 }
 
-/** PokeHub id for a subagent, derived from the `Agent`/`Task` tool-use id that
+/** Promptopolis id for a subagent, derived from the `Agent`/`Task` tool-use id that
  *  started it. Deterministic and stateless: the same id appears on `task_started`
  *  (as `tool_use_id`), on every subagent message (as `parent_tool_use_id`), and
  *  on `task_notification` — so translate never has to remember a mapping. */
@@ -90,7 +90,7 @@ function subAgentId(toolUseId: string): string {
 
 /**
  * @param raw       a message yielded by the SDK `query()` async iterator
- * @param agentId   PokeHub's stable id for the session-root sprite
+ * @param agentId   Promptopolis's stable id for the session-root sprite
  * @param sessionId last-known session id (used until the SDK reports one)
  * @param cwd       the root agent's working directory — inherited by any
  *                  subagent, which the SDK does not restate

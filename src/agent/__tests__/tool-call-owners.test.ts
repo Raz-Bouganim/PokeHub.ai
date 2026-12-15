@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { PokeHubEvent } from "../../core/events.ts";
+import type { PromptopolisEvent } from "../../core/events.ts";
 import { toolCallOwners } from "../tool-call-owners.ts";
 
-const spawned = (agentId: string, name: string): PokeHubEvent =>
-  ({ kind: "agent.spawned", agentId, name }) as PokeHubEvent;
+const spawned = (agentId: string, name: string): PromptopolisEvent =>
+  ({ kind: "agent.spawned", agentId, name }) as PromptopolisEvent;
 
-const started = (agentId: string, toolCallId: string): PokeHubEvent =>
-  ({ kind: "tool.started", agentId, toolCallId }) as PokeHubEvent;
+const started = (agentId: string, toolCallId: string): PromptopolisEvent =>
+  ({ kind: "tool.started", agentId, toolCallId }) as PromptopolisEvent;
 
 describe("toolCallOwners", () => {
   it("resolves an unknown tool-use id to the root", () => {
