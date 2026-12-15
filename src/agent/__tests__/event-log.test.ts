@@ -19,7 +19,7 @@ describe("EventLog", () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "pokehub-log-"));
+    dir = mkdtempSync(join(tmpdir(), "promptopolis-log-"));
   });
   afterEach(() => {
     rmSync(dir, { recursive: true, force: true });

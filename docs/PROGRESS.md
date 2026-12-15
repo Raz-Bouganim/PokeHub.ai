@@ -1,9 +1,14 @@
-# PokeHub — progress
+# Promptopolis — progress
 
 Running record between sessions. `/kickoff` reads this, `/wrap-up` updates it.
 The spec is `VISION.md`. The always-on rules are `CLAUDE.md`.
 
 ## Next up
+
+**Rebrand to Promptopolis — 2026-12-15.** The app was called PokeHub until now; older entries
+below keep the old name. Code identifiers (`PromptopolisEvent`, `PromptopolisBridge`,
+`window.promptopolis`), package name, window title, icon (`resources/icon.png`), favicon and
+color tokens now follow the brand. The GitHub repo is still `PokeHub.ai` until Raz renames it.
 
 **Phase 2 — Parallel — DONE, merged to `main`.** PR #2, merge commit `d737d43`
 (2026-09-11). Phase 1 (Legibility) and Phase 1.5 (coding-standards refactor) were merged

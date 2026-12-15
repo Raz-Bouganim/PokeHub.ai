@@ -72,7 +72,7 @@ export function useComposer(
     setBusy(true);
     try {
       if (followMode && selectedId) {
-        const res = await window.pokehub.followUpAgent({
+        const res = await window.promptopolis.followUpAgent({
           agentId: selectedId,
           text: prompt,
         });
@@ -84,7 +84,7 @@ export function useComposer(
         setNotice("a repo path is required to spawn an agent");
         return;
       }
-      const { agentId } = await window.pokehub.spawnAgent({
+      const { agentId } = await window.promptopolis.spawnAgent({
         name,
         agentClass,
         cwd,

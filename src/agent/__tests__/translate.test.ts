@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { reduce } from "../../core/reducer.ts";
 import { initialWorld, type WorldState } from "../../core/world.ts";
-import { SCHEMA_VERSION, type PokeHubEvent } from "../../core/events.ts";
+import { SCHEMA_VERSION, type PromptopolisEvent } from "../../core/events.ts";
 import { translate, type EventDraft } from "../translate.ts";
 
 /** A recorded-shape slice of an SDK `query()` stream: init, a think, a tool
@@ -45,7 +45,7 @@ const sdkStream: Record<string, unknown>[] = [
 ];
 
 /** Mimic what EventLog does: stamp v/seq/ts onto each draft. */
-function stamp(drafts: EventDraft[]): PokeHubEvent[] {
+function stamp(drafts: EventDraft[]): PromptopolisEvent[] {
   let seq = 0;
   return drafts.map(
     (d) =>
@@ -54,7 +54,7 @@ function stamp(drafts: EventDraft[]): PokeHubEvent[] {
         v: SCHEMA_VERSION,
         seq: ++seq,
         ts: "2026-08-29T12:00:00.000Z",
-      }) as PokeHubEvent,
+      }) as PromptopolisEvent,
   );
 }
 

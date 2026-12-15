@@ -46,7 +46,7 @@ export function toolTarget(tool: string, input: ToolInput): string | null {
 /** Direct tool-name -> journal classification. A lookup table, like
  *  `rooms.ts`'s `TOOL_ROOM` — adding a tool later is a data change. Bash and
  *  anything unlisted is `"other"`: it may touch files, but not in a way
- *  PokeHub can honestly call a read or a write without inspecting the command. */
+ *  Promptopolis can honestly call a read or a write without inspecting the command. */
 const TOOL_KIND: Readonly<Record<string, "read" | "write">> = {
   Read: "read",
   Grep: "read",

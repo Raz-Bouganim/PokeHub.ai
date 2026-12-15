@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { PokeHubEvent } from "../events.ts";
+import type { PromptopolisEvent } from "../events.ts";
 import { parseLog } from "../log.ts";
 import { reduce, replay } from "../reducer.ts";
 import { isStalled, needsAttention, rateLimitBudget, subagentsOf } from "../selectors.ts";
@@ -13,19 +13,22 @@ const fixture = fileURLToPath(
 
 /** Build a well-formed event without repeating the envelope everywhere. */
 function ev(
-  fields: { seq: number; agentId: string; kind: PokeHubEvent["kind"] } & Record<string, unknown>,
-): PokeHubEvent {
+  fields: { seq: number; agentId: string; kind: PromptopolisEvent["kind"] } & Record<
+    string,
+    unknown
+  >,
+): PromptopolisEvent {
   return {
     v: 1,
     ts: `2026-08-29T10:00:${String(fields.seq).padStart(2, "0")}.000Z`,
     source: "agent",
     sessionId: null,
     ...fields,
-  } as unknown as PokeHubEvent;
+  } as unknown as PromptopolisEvent;
 }
 
 describe("reducer — replay from a real log file", () => {
-  let events: PokeHubEvent[];
+  let events: PromptopolisEvent[];
 
   beforeAll(() => {
     events = parseLog(readFileSync(fixture, "utf8"));
@@ -76,7 +79,7 @@ describe("reducer — replay from a real log file", () => {
 describe("reducer — two agents, overlapping per-log seq (regression: global de-dup)", () => {
   // Each agent writes its own log, both starting at seq 1. A world-global
   // de-dup counter silently drops the second agent's whole stream.
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "A",
@@ -147,7 +150,7 @@ describe("reducer — two agents, overlapping per-log seq (regression: global de
 });
 
 describe("reducer — parallel tool calls", () => {
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "P",
@@ -222,7 +225,7 @@ describe("reducer — parallel tool calls", () => {
 });
 
 describe("reducer — multiple pending permissions", () => {
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "Q",
@@ -281,7 +284,7 @@ describe("reducer — multiple pending permissions", () => {
 describe("reducer — a refusal is not an erroring agent", () => {
   // Refuse -> SDK feeds the model an error tool_result -> tool.finished ok:false.
   // The agent turned red for doing the safe thing; it should just move on.
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "R",
@@ -331,7 +334,7 @@ describe("reducer — a refusal is not an erroring agent", () => {
   });
 
   it("still goes erroring on a genuine tool failure alongside a refusal", () => {
-    const withRealError: PokeHubEvent[] = [
+    const withRealError: PromptopolisEvent[] = [
       ...stream,
       ev({
         seq: 6,
@@ -367,7 +370,7 @@ describe("reducer — a refusal is not an erroring agent", () => {
 });
 
 describe("reducer — a finished agent stays finished", () => {
-  const base: PokeHubEvent[] = [
+  const base: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "Z",
@@ -484,7 +487,7 @@ describe("reducer — subagent tethering", () => {
           tool: "Edit",
           input: { file_path: "/repo/a.ts" },
         }),
-        { ...childSpawn, seq: 4 } as PokeHubEvent,
+        { ...childSpawn, seq: 4 } as PromptopolisEvent,
       ],
       initialWorld(),
     );
@@ -521,7 +524,7 @@ describe("reducer — subagent tethering", () => {
 
 describe("reducer — follow-up interaction (session resume)", () => {
   // spawn -> one turn -> idle -> a follow-up turn -> idle again.
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "F",
@@ -640,7 +643,7 @@ describe("reducer — follow-up interaction (session resume)", () => {
   });
 
   it("a prompt cannot revive an agent that has genuinely exited", () => {
-    const exited: PokeHubEvent[] = [
+    const exited: PromptopolisEvent[] = [
       ev({
         seq: 1,
         agentId: "G",
@@ -677,7 +680,7 @@ describe("reducer — follow-up interaction (session resume)", () => {
   });
 
   it("an out-of-order prompt does not downgrade an agent still showing work", () => {
-    const outOfOrder: PokeHubEvent[] = [
+    const outOfOrder: PromptopolisEvent[] = [
       ev({
         seq: 1,
         agentId: "H",
@@ -732,7 +735,7 @@ describe("reducer — follow-up interaction (session resume)", () => {
 });
 
 describe("reducer — transcript capture (agent-focus view)", () => {
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "T",
@@ -824,7 +827,7 @@ describe("reducer — transcript capture (agent-focus view)", () => {
 
   it("agent.message does not override a tool in flight or a pending ask", () => {
     // seq 6 = tool.started Edit (no finish) -> working, in the Forge
-    const midTool: PokeHubEvent[] = [
+    const midTool: PromptopolisEvent[] = [
       ...stream.slice(0, 6),
       ev({ seq: 7, agentId: "T", kind: "agent.message", text: "editing now" }),
     ];
@@ -865,7 +868,7 @@ describe("reducer — transcript capture (agent-focus view)", () => {
   });
 
   it("keeps only the newest TRANSCRIPT_LIMIT turns; older ones stay in the log", () => {
-    const many: PokeHubEvent[] = [
+    const many: PromptopolisEvent[] = [
       ev({
         seq: 1,
         agentId: "L",
@@ -894,7 +897,7 @@ describe("reducer — transcript capture (agent-focus view)", () => {
   });
 
   it("transcriptDropped stays 0 at exactly the cap — nothing has fallen off", () => {
-    const exactly: PokeHubEvent[] = [
+    const exactly: PromptopolisEvent[] = [
       ev({
         seq: 1,
         agentId: "E",
@@ -920,7 +923,7 @@ describe("reducer — transcript capture (agent-focus view)", () => {
 });
 
 describe("reducer — recent-tools trail (focus view)", () => {
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "W",
@@ -984,7 +987,7 @@ describe("reducer — recent-tools trail (focus view)", () => {
   });
 
   it("is bounded — the oldest calls fall off, still in the log", () => {
-    const many: PokeHubEvent[] = [
+    const many: PromptopolisEvent[] = [
       ev({
         seq: 1,
         agentId: "M",
@@ -1075,7 +1078,7 @@ describe("reducer — recent-tools trail (focus view)", () => {
 });
 
 describe("reducer — journal (unbounded, grouped-by-turn tool history)", () => {
-  const stream: PokeHubEvent[] = [
+  const stream: PromptopolisEvent[] = [
     ev({
       seq: 1,
       agentId: "J",
@@ -1180,7 +1183,7 @@ describe("reducer — journal (unbounded, grouped-by-turn tool history)", () => 
   });
 
   it("is never capped — well past RECENT_TOOLS_LIMIT, every call is still there", () => {
-    const many: PokeHubEvent[] = [
+    const many: PromptopolisEvent[] = [
       ev({
         seq: 1,
         agentId: "K",
@@ -1284,7 +1287,7 @@ describe("reducer — purity guarantees", () => {
       agentId: "scout-1",
       sessionId: "sess-abc",
       kind: "repo.commit_landed",
-    } as unknown as PokeHubEvent;
+    } as unknown as PromptopolisEvent;
     const after = reduce(world, weird);
     expect(after.maxSeqSeen).toBe(99);
     expect(after.agents["scout-1"]!.status).toBe(world.agents["scout-1"]!.status);
@@ -1301,7 +1304,7 @@ describe("reducer — purity guarantees", () => {
       sessionId: "sess-abc",
       kind: "session.compacted",
       trigger: "auto",
-    } as unknown as PokeHubEvent;
+    } as unknown as PromptopolisEvent;
     const after = reduce(world, compact);
     const before = world.agents["scout-1"]!;
     const now = after.agents["scout-1"]!;
@@ -1333,7 +1336,7 @@ describe("reducer + selectors — the plan rate-limit budget", () => {
   const SEVEN_DAY_RESET = Date.parse("2026-09-03T00:00:00.000Z");
 
   /** As `translate` emits it: windows in epoch ms, `fiveHour` a 0-1 fraction. */
-  function reading(seq: number, fiveHour: number, sevenDay = 0.1): PokeHubEvent {
+  function reading(seq: number, fiveHour: number, sevenDay = 0.1): PromptopolisEvent {
     return ev({
       seq,
       agentId: "scout-1",

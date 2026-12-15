@@ -3,7 +3,7 @@
  * lives on the agent side (`src/agent/event-log.ts`) and uses `serializeEvent`.
  */
 
-import type { PokeHubEvent } from "./events.ts";
+import type { PromptopolisEvent } from "./events.ts";
 
 /**
  * Serialize one event to a single NDJSON line (trailing newline included).
@@ -11,7 +11,7 @@ import type { PokeHubEvent } from "./events.ts";
  * @param event - the event to serialize
  * @returns the JSON line, ending in `\n`
  */
-export function serializeEvent(event: PokeHubEvent): string {
+export function serializeEvent(event: PromptopolisEvent): string {
   return JSON.stringify(event) + "\n";
 }
 
@@ -28,14 +28,14 @@ export function serializeEvent(event: PokeHubEvent): string {
  * @returns the parsed events, oldest first
  * @throws if a non-final line is malformed JSON
  */
-export function parseLog(text: string): PokeHubEvent[] {
-  const out: PokeHubEvent[] = [];
+export function parseLog(text: string): PromptopolisEvent[] {
+  const out: PromptopolisEvent[] = [];
   const lines = text.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]?.trim();
     if (!line) continue;
     try {
-      out.push(JSON.parse(line) as PokeHubEvent);
+      out.push(JSON.parse(line) as PromptopolisEvent);
     } catch (cause) {
       const truncatedTail = lines.slice(i + 1).every((l) => !l?.trim());
       if (truncatedTail) break;

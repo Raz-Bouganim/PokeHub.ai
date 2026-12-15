@@ -76,7 +76,7 @@ export function WorldMap({
       .init({
         width: W,
         height: H,
-        background: 0x0f1020,
+        background: 0x13201f,
         antialias: true,
         preference: "webgl",
         resolution: 1,

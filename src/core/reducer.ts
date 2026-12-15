@@ -1,5 +1,5 @@
 /**
- * The pure reducer: (WorldState, PokeHubEvent) -> WorldState.
+ * The pure reducer: (WorldState, PromptopolisEvent) -> WorldState.
  *
  * Non-negotiable (CLAUDE.md / VISION):
  *  - No side effects. No `Date.now()`. No Pixi. No I/O.
@@ -14,7 +14,7 @@
  * `rate_limit.updated` folds into the world, not an agent — the budget is account-wide.
  */
 
-import type { PokeHubEvent, RateLimitUpdatedEvent } from "./events.ts";
+import type { PromptopolisEvent, RateLimitUpdatedEvent } from "./events.ts";
 import { roomForTool } from "./rooms.ts";
 import { bubbleLine } from "./text/bubble-line.ts";
 import { toolKind, toolTarget } from "./text/tool-labels.ts";
@@ -93,7 +93,7 @@ function blankAgent(id: string): AgentState {
  * @returns the resulting world state — the same `state` reference when the
  *          event was a duplicate or changed nothing, otherwise a new object
  */
-export function reduce(state: WorldState, event: PokeHubEvent): WorldState {
+export function reduce(state: WorldState, event: PromptopolisEvent): WorldState {
   const known = event.agentId in state.agents;
   const prev = state.agents[event.agentId] ?? blankAgent(event.agentId);
 
@@ -134,7 +134,7 @@ function freshestReading(state: WorldState, event: RateLimitUpdatedEvent): RateL
   return held && held.observedAt > incoming.observedAt ? held : incoming;
 }
 
-function applyToAgent(prev: AgentState, event: PokeHubEvent): AgentState {
+function applyToAgent(prev: AgentState, event: PromptopolisEvent): AgentState {
   const base: AgentState = {
     ...prev,
     lastEventTs: event.ts,
@@ -376,7 +376,7 @@ function applyToAgent(prev: AgentState, event: PokeHubEvent): AgentState {
  * @param from   - the world state to start from (typically `initialWorld()`)
  * @returns the world state after applying every event
  */
-export function replay(events: Iterable<PokeHubEvent>, from: WorldState): WorldState {
+export function replay(events: Iterable<PromptopolisEvent>, from: WorldState): WorldState {
   let state = from;
   for (const event of events) state = reduce(state, event);
   return state;

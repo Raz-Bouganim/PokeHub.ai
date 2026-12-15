@@ -1,5 +1,6 @@
 {
-  "name": "pokehub",
+  "name": "promptopolis",
+  "productName": "Promptopolis",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,7 +8,7 @@
   "engines": {
     "node": ">=22.6"
   },
-  "description": "A desktop app that drives the Claude Code you already have and renders parallel agents as a Pokemon-style map.",
+  "description": "A desktop app that drives the Claude Code you already have and renders parallel agents as a living map you can read at a glance.",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",

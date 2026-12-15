@@ -7,27 +7,27 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import type { PokeHubEvent } from "../../../core/events.ts";
+import type { PromptopolisEvent } from "../../../core/events.ts";
 import { reduce } from "../../../core/reducer.ts";
 import { initialWorld, type WorldState } from "../../../core/world.ts";
 
-export function useWorld(): { world: WorldState; log: PokeHubEvent[] } {
+export function useWorld(): { world: WorldState; log: PromptopolisEvent[] } {
   const [world, setWorld] = useState<WorldState>(initialWorld);
-  const [log, setLog] = useState<PokeHubEvent[]>([]);
+  const [log, setLog] = useState<PromptopolisEvent[]>([]);
   const worldRef = useRef(world);
 
   useEffect(() => {
     // No preload bridge (opened outside Electron, or preload failed to load) —
     // render an empty-but-alive world rather than throwing the tree away.
-    if (!window.pokehub) {
-      console.warn("window.pokehub missing — running without the agent bridge");
+    if (!window.promptopolis) {
+      console.warn("window.promptopolis missing — running without the agent bridge");
       return;
     }
 
     let ready = false;
-    let buffer: PokeHubEvent[] = [];
+    let buffer: PromptopolisEvent[] = [];
 
-    const feed = (event: PokeHubEvent): void => {
+    const feed = (event: PromptopolisEvent): void => {
       const next = reduce(worldRef.current, event);
       if (next === worldRef.current) return; // de-duped by the reducer
       worldRef.current = next;
@@ -36,12 +36,12 @@ export function useWorld(): { world: WorldState; log: PokeHubEvent[] } {
     };
 
     // Subscribe first; hold live events until the snapshot is in.
-    const unsub = window.pokehub.onAgentEvent((event) => {
+    const unsub = window.promptopolis.onAgentEvent((event) => {
       if (ready) feed(event);
       else buffer.push(event);
     });
 
-    void window.pokehub.worldSnapshot().then((events) => {
+    void window.promptopolis.worldSnapshot().then((events) => {
       for (const event of events) feed(event);
       for (const event of buffer) feed(event);
       buffer = [];

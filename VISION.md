@@ -1,4 +1,4 @@
-# PokeHub.ai — Vision & Architecture (v1.1, Aug 2026 — all decided)
+# Promptopolis — Vision & Architecture (v1.1, Aug 2026 — all decided)
 
 > **Thesis:** A map is a better dashboard than a scrollback.
 
@@ -8,34 +8,34 @@
 
 ## What this actually is
 
-> **PokeHub is a desktop app that drives the Claude Code you already have — the way a git app
+> **Promptopolis is a desktop app that drives the Claude Code you already have — the way a git app
 > like Fork or GitHub Desktop drives the git you already have.**
 
 That comparison answers most questions at once. Fork doesn't reimplement git. It doesn't ask for
 your password. It doesn't run in the cloud. It finds the `git` already on your machine, runs the
 same commands you'd have typed, and shows the result in a form that's easier to read than
-`git log --graph`. PokeHub does exactly that for `claude`.
+`git log --graph`. Promptopolis does exactly that for `claude`.
 
 | The question | The answer |
 |---|---|
 | Is it an app or a program? | A desktop app. Own window, own dock icon — like VS Code or Docker Desktop. |
 | Is it an IDE extension? | No. It sits *beside* your editor, not inside it. The map wants a whole window, and this isn't about editing code — it's about watching and steering agents. |
-| Is it a website? | No. Nothing at pokehub.ai would ever run your agents; that domain is only a download page. |
-| Where does it run? | Entirely on your machine. There is no PokeHub server anywhere. No code, prompts or file contents leave your computer. |
+| Is it a website? | No. Nothing at the project website would ever run your agents; that domain is only a download page. |
+| Where does it run? | Entirely on your machine. There is no Promptopolis server anywhere. No code, prompts or file contents leave your computer. |
 | How does it talk to Claude Code? | It launches `claude` as a background process — the same program you run in your terminal — and reads its structured output stream. |
-| Do I need an API key or token? | **No.** Claude Code is already signed into your account on your machine; PokeHub inherits that. It never sees, stores, or asks for a credential. |
+| Do I need an API key or token? | **No.** Claude Code is already signed into your account on your machine; Promptopolis inherits that. It never sees, stores, or asks for a credential. |
 | What do I need first? | Claude Code installed and logged in. That's the entire prerequisite list. |
 | What does it cost? | Nothing. Agents run on the Claude subscription you already pay for. |
 
 ### Installing it
-1. Download PokeHub — a `.dmg` on Mac, eventually a one-line Homebrew install.
+1. Download Promptopolis — a `.dmg` on Mac, eventually a one-line Homebrew install.
 2. Drag it to Applications and open it.
 3. First launch reads Claude Code's own project history and builds your town from it.
 4. That's it. No account to create, no key to paste, no config file to edit.
 
 ### Why it has to work this way
 The local-app shape isn't only simplest — it's the only permitted one. Anthropic's rules forbid
-third-party products from handling subscription credentials on a user's behalf. Because PokeHub
+third-party products from handling subscription credentials on a user's behalf. Because Promptopolis
 never touches a credential and only drives a program you already own and are signed into, it sits
 on the allowed side of that line. That single constraint is what keeps it free, and it's why a
 hosted version can't exist.
@@ -88,7 +88,7 @@ category of tool, and it's a **presentation** problem.
     └──────────────────────────────────────────┘
 
 Mechanically this is the Agent SDK's `canUseTool` callback. Everything else is presentation.
-**Build this first** — it's the one thing PokeHub does *better* than the terminal, not just
+**Build this first** — it's the one thing Promptopolis does *better* than the terminal, not just
 prettier.
 
 ---
@@ -130,7 +130,7 @@ Two kinds of agent, and the split falls out of how work actually happens. **Rost
 named characters you keep, dispatch and reuse. **One-offs** are the subagents a roster agent
 summons mid-task — anonymous by nature, gone when done. You never name a subagent.
 
-The roster is **layered by scope**, matching Claude Code's own layering so PokeHub sits on top
+The roster is **layered by scope**, matching Claude Code's own layering so Promptopolis sits on top
 of it rather than beside it:
 
 | Scope | Lives in | In the world |
@@ -142,7 +142,7 @@ of it rather than beside it:
 Because agent discovery is cwd-based, an agent whose `cwd` is the compound's parent folder picks
 up the courtyard roster automatically — the game's spatial rule and Claude Code's resolution rule
 turn out to be the same rule. Stats (tasks completed, avg context burn, revert rate) are
-PokeHub's own but *derived from the event log*, so they never become a second source of truth.
+Promptopolis's own but *derived from the event log*, so they never become a second source of truth.
 
 ### Classes are permissions, not costumes
 
@@ -202,11 +202,11 @@ without ranking.
 - **Shared MCP servers and env** — live in the courtyard, not inside any one building, because
   that's where they actually apply.
 
-### How PokeHub knows which repos belong together
+### How Promptopolis knows which repos belong together
 Three cheap heuristics, in confidence order: cross-references in `package.json` /
 `docker-compose.yml` / `.env`; sibling directories under a common parent; shared git remote org.
-PokeHub *suggests* a fence; you confirm by dragging it closed — a game gesture that writes a
-real `pokehub.workspace.json`. Never auto-group silently: a wrong fence is worse than no fence.
+Promptopolis *suggests* a fence; you confirm by dragging it closed — a game gesture that writes a
+real `promptopolis.workspace.json`. Never auto-group silently: a wrong fence is worse than no fence.
 
 ### Edge case: a library shared by two projects
 A building inside two fences at once breaks the spatial model, and the spatial model is the one
@@ -266,13 +266,13 @@ scrubbing, undo, and crash recovery nearly free.
 
 ### Architectural rule two: don't invent storage for what Claude Code already stores
 
-The roster is not a PokeHub database — it's `.claude/agents/*.md`, the same files the CLI reads.
+The roster is not a Promptopolis database — it's `.claude/agents/*.md`, the same files the CLI reads.
 Editing an agent in the game writes markdown that still works in a terminal. Projects come from
 Claude Code's own history; sessions use its session IDs.
 
-Costs a little convenience, buys three things: an agent you tune in PokeHub works for a teammate
-who's never heard of PokeHub, your roster is versioned in git like the rest of the repo, and
-uninstalling takes nothing with it. PokeHub is a **lens, not a silo**. Anything it stores of its
+Costs a little convenience, buys three things: an agent you tune in Promptopolis works for a teammate
+who's never heard of Promptopolis, your roster is versioned in git like the rest of the repo, and
+uninstalling takes nothing with it. Promptopolis is a **lens, not a silo**. Anything it stores of its
 own — stats, map layout, fences — must be re-derivable or throwaway.
 
 ---
@@ -285,8 +285,8 @@ Since Feb 2026, third-party products may **not** offer "log in with Claude" or r
 through Free/Pro/Max subscription credentials on behalf of users. Anthropic separately
 clarified that *users running a local tool with their own credentials* is unaffected.
 
-**Therefore:** PokeHub must be a local app driving the user's own already-logged-in Claude Code.
-It never sees a token, never proxies a request, never offers a login. A hosted pokehub.ai with
+**Therefore:** Promptopolis must be a local app driving the user's own already-logged-in Claude Code.
+It never sees a token, never proxies a request, never offers a login. A hosted Promptopolis with
 Claude sign-in is off the table; hosting would require user-supplied API keys and usage billing,
 breaking the $0 promise.
 
@@ -303,7 +303,7 @@ parallelism. "Makes agent work legible and parallel work manageable" is defensib
 
 ### Nothing here is a per-user cost
 
-Blunt version, because the first draft read like a bill: **building PokeHub costs $0 and
+Blunt version, because the first draft read like a bill: **building Promptopolis costs $0 and
 shipping it costs $0.** No server, no inference bill, no per-seat anything — and critically,
 *no line below grows when a thousand people install it.* Every item is optional polish and
 every item has a free path.
@@ -316,7 +316,7 @@ feel like a finished product** — own domain, and a Mac app that opens without 
 | Model inference | **never** | Runs on the user's own Claude Code under their own subscription. Nothing bills to you, ever. |
 | Hosting / backend | **never** | Nothing leaves the machine. There is nothing to host. |
 | Distribution | **never** | GitHub Releases. Users download a build or clone and run it. |
-| Domain pokehub.ai | ~$80/yr | A free `github.io` page. Buy the domain when the brand starts to matter. |
+| Own domain (e.g. promptopolis.dev) | ~$80/yr | A free `github.io` page. Buy the domain when the brand starts to matter. |
 | Apple notarization | $99/yr | Ship unsigned; Mac users right-click → Open once. Normal for open-source dev tools — just an ugly first-run dialog. |
 | Windows signing | $200-400/yr | Ship unsigned; SmartScreen warns once. Skip until Windows users exist. |
 | Pixel art | $300-800 | CC0 top-down tilesets (Kenney and similar) or your own hand. Original or CC0 either way — never Nintendo rips. |
@@ -388,8 +388,8 @@ These are now assumptions, not options.
    libraries stand outside the fences with roads to each.
 7. **Agents** — a named roster you keep and reuse, plus anonymous one-offs (which are the
    subagents roster members summon mid-task). Roster layered by scope (yours / per-repo /
-   per-compound), stored as `.claude/agents` files, not in a PokeHub database.
-8. **Session model** — PokeHub owns the agent processes in v1. Attach-mode is a committed goal,
+   per-compound), stored as `.claude/agents` files, not in a Promptopolis database.
+8. **Session model** — Promptopolis owns the agent processes in v1. Attach-mode is a committed goal,
    not a maybe; the event log schema must be built for it from day one.
 9. **Onboarding** — auto-populate the town from Claude Code's own project history on first
    launch. Manual add and remove always available, not a fallback.

@@ -24,6 +24,9 @@ import { AgentSupervisor } from "./agent-supervisor.ts";
 
 const isDev = !app.isPackaged;
 
+// The app icon lives at the repo root, two levels up from the built `out/main/`.
+const ICON_PATH = join(__dirname, "../../resources/icon.png");
+
 let mainWindow: BrowserWindow | null = null;
 
 function rendererReady(): boolean {
@@ -38,7 +41,8 @@ function createWindow(): void {
   const win = new BrowserWindow({
     width: 1280,
     height: 820,
-    backgroundColor: "#0f1020",
+    backgroundColor: "#13201f",
+    icon: ICON_PATH,
     webPreferences: {
       preload: join(__dirname, "../preload/index.mjs"),
       sandbox: false,
@@ -81,6 +85,8 @@ const supervisor = new AgentSupervisor({
 });
 
 void app.whenReady().then(() => {
+  // macOS takes the dock icon from the app bundle; in dev there is none yet.
+  if (isDev) app.dock?.setIcon(ICON_PATH);
   createWindow();
 
   ipcMain.handle(IPC.spawnAgent, (_evt, req: SpawnRequest): SpawnResult => supervisor.spawn(req));

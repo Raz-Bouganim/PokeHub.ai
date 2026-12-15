@@ -32,7 +32,7 @@ if (!values.prompt) {
 }
 
 const agentId = `spike-${Date.now()}`;
-const logPath = join(process.cwd(), ".pokehub", "sessions", `${agentId}.ndjson`);
+const logPath = join(process.cwd(), ".promptopolis", "sessions", `${agentId}.ndjson`);
 
 let world = initialWorld();
 
