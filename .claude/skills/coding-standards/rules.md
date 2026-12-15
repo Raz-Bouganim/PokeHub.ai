@@ -2,7 +2,8 @@
 
 The general rules for this repo. Vendored from Raz's global `~/.claude/CLAUDE.md` so cloud
 sessions and contributors get them too. `docs/STANDARDS.md` records only where this repo
-differs, and wins on any conflict. If you change a rule here, change the global copy too.
+differs, and wins on any conflict; `CLAUDE.md`'s working agreements win over both. Don't edit
+anyone's `~/.claude/CLAUDE.md` — if a rule here changes, tell Raz so he can sync his global copy.
 
 ## 1. Code explains itself; comments explain why
 
@@ -105,8 +106,8 @@ differs, and wins on any conflict. If you change a rule here, change the global 
 
 ## 9. Working with me
 
-- Propose the approach first; wait for my go before writing code. Skip this for changes you
-  can describe in one line.
+- Propose the approach first; wait for my go before writing code. (Elsewhere this allows
+  skipping for one-line changes; in this repo `CLAUDE.md` says always wait for an explicit go.)
 - Don't commit, push, or open a PR unless asked.
 - Don't restructure code you weren't asked to change. Note it instead.
 - Match local conventions — naming, formatting, error handling — over these rules. But don't

@@ -2,7 +2,7 @@
 name: standards-review
 description: Audit the current change against the coding standards (global rules + docs/STANDARDS.md), then report, or fix with --fix. A standards review, not a bug hunt.
 argument-hint: "[--fix] [path or branch, defaults to the uncommitted diff]"
-allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Read, Grep, Glob, Edit, Skill
+allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Read, Grep, Glob, Skill
 ---
 
 Audit the change described by `$ARGUMENTS` (default: the uncommitted working-tree diff,

@@ -7,9 +7,10 @@ The spec is `VISION.md`. The always-on rules are `CLAUDE.md`.
 
 **Phases 0, 1, 1.5 and 2 are merged; the app is rebranded to Promptopolis** (PR #8 —
 code identifiers `PromptopolisEvent` / `PromptopolisBridge` / `window.promptopolis`, package
-name, window title, icon, favicon, color tokens). Older entries keep the name PokeHub. CI must
-be green to merge into `main` (ruleset). `docs/STANDARDS.md` is the code-conventions
-authority; keep `npm run check` green before every commit.
+name, window title, icon, favicon, color tokens), and the GitHub repo is now
+`Raz-Bouganim/Promptopolis` (old `PokeHub.ai` URLs redirect). Older entries keep the name
+PokeHub. CI must be green to merge into `main` (ruleset). `docs/STANDARDS.md` is the
+code-conventions authority; keep `npm run check` green before every commit.
 
 **START HERE next session:** **Phase 3** (World: character creation, real art, progression,
 building states, replay scrub). Art direction follows the Promptopolis brand (Horizon P logo +

@@ -2,7 +2,6 @@
 
 Desktop app that drives the user's own installed Claude Code and renders parallel agents
 as a Pokemon-style map. The product name is **Promptopolis**; use it in anything user-facing.
-Older history (PROGRESS entries, old logs) still says PokeHub, its earlier name.
 
 - Full spec: `VISION.md`. Read it before any design decision (not loaded automatically).
 - How we write code here: before any code change, read `docs/STANDARDS.md` and load the
