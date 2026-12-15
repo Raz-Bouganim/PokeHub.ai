@@ -2,8 +2,7 @@
 name: standards-review
 description: Audit the current change against the coding standards (global rules + docs/STANDARDS.md), then report, or fix with --fix. A standards review, not a bug hunt.
 argument-hint: "[--fix] [path or branch, defaults to the uncommitted diff]"
-allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git merge-base:*), Read, Grep, Glob, Edit, Skill
-disable-model-invocation: true
+allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Read, Grep, Glob, Edit, Skill
 ---
 
 Audit the change described by `$ARGUMENTS` (default: the uncommitted working-tree diff,
@@ -19,7 +18,7 @@ structure, documentation, coupling, abstraction. It is not a bug hunt; use `/cod
 3. Get the diff:
    - no argument → `git diff HEAD` plus untracked files
    - a path → that path's current contents
-   - a branch → `git diff $(git merge-base HEAD <branch>)...HEAD`
+   - a branch → `git diff origin/main...<branch>` (three dots already diffs from the merge base)
 4. Read each changed file in full — a diff hunk hides file-level problems (size, second
    responsibility, a duplicate of an existing helper).
 5. Check against the rules in the `coding-standards` skill's `rules.md`, by section. Cite the

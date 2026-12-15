@@ -15,7 +15,7 @@ stays cheap. Read only when you need the detail behind a past change. Newest fir
   - `EncounterDialog.tsx`: the agent's name + quantified sentence, the bare real target (full
     command or path, not truncated), an optional caution line on a hidden-write hit, and an
     "inspect raw input" toggle replacing the old always-on `JSON.stringify(input)` dump.
-  - Live-verified in Chrome via the throwaway stub (see Gotchas) across Bash (`rm -rf ./dist &&
+  - Live-verified in Chrome via the throwaway stub (see PROGRESS.md Gotchas) across Bash (`rm -rf ./dist &&
     yarn build --force` → "delete 1 named target"), Edit (3-line replace), a hidden-write Bash
     command, Write (4-line create), the inspect toggle, and a refusal — all correct, console
     clean, stub deleted afterward.
@@ -235,12 +235,12 @@ stays cheap. Read only when you need the detail behind a past change. Newest fir
   tab (conversation / journal) rendering turn-grouped entries with a kind-coloured left border
   plus a shared ok/fail/in-flight mark. Verified live via `npm run dev` across four manual
   scenarios (grouping + diffs, refusal handling, Grep/Read line counts, abandoned-entry-on-exit)
-  — two of which surfaced real SDK-shape bugs mid-verification (see Gotchas). A `/code-review`
+  — two of which surfaced real SDK-shape bugs mid-verification (see PROGRESS.md Gotchas). A `/code-review`
   fork found 9 issues on the diff; fixed the 5 real ones (refusal recorded as a failure in the
   journal/`recentTools` trail; a brand-new file's Write always summarizing "+0 / -0"; a message
   batching >1 `tool_result` able to misattribute its summary; a journal entry stuck "in flight"
   forever once its owning agent exits; duplicated mark/class helpers) and consciously skipped 3
-  (see Decisions). 120 tests (was 99).
+  (see PROGRESS.md Decisions). 120 tests (was 99).
 - **2026-09-05** — **Per-agent raw-log filter + stable agent colour** (Phase 1, the prior
   session's "start here"). New `agentHue(agentId)` in `src/core/text.ts` (pure hash → hue
   0-359, tested). `App.tsx`'s raw-log panel gained an "only `<name>`" checkbox that appears once
@@ -270,7 +270,7 @@ stays cheap. Read only when you need the detail behind a past change. Newest fir
   `handle.followUp(text)` runs `query({ resume: sessionId, prompt })`, chained after any
   in-flight turn. New `agent:followup` IPC + `followUpAgent` bridge method. Composer targets a
   selected agent (follow-up) vs spawning, auto-selects a freshly spawned agent, `+ new` clears.
-  68 tests (was 61). Review found 5 issues, all fixed (see Decisions + Gotchas).
+  68 tests (was 61). Review found 5 issues, all fixed (see PROGRESS.md Decisions + Gotchas).
 - **2026-08-30** — **Ran the Phase 0 pass test and it passes on both bars.** Spawned two
   agents (Rowan/Scout + Mavric/Reviewer) against a real repo via `npm run dev`: reading both
   at a glance beat two terminals, and the encounter screen made real commands worth reading.

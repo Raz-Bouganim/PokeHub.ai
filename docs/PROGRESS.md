@@ -28,7 +28,7 @@ Backlog, in rough priority order:
   central and the mini-renderer's gaps (nested lists, task lists) start to bite. Not now.
 - UI refactor / real art is **Phase 3**, not now — acknowledged and deferred on purpose.
 
-Reference notes (paths as of the Phase 1.5 refactor — see Done 2026-09-05):
+Reference notes (paths as of the Phase 1.5 refactor — see `docs/progress-archive.md`, 2026-09-05):
 - `docs/STANDARDS.md` is the code-conventions doc (architecture boundaries, sanctioned design
   patterns, file org, TS, naming, React, purity, errors, JSDoc, testing). `npm run check` =
   typecheck + lint (`--max-warnings 0`) + format:check + test; run before every commit.

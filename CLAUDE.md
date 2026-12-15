@@ -1,11 +1,12 @@
 # Promptopolis (formerly PokeHub)
 
 Desktop app that drives the user's own installed Claude Code and renders parallel agents
-as a Pokemon-style map. The product name is **Promptopolis**; code, package and repo still say
-PokeHub until the rename PR lands — use the new name in anything user-facing you write.
+as a Pokemon-style map. The product name is **Promptopolis**; use it in anything user-facing.
+Older code, docs and the repo name may still say PokeHub.
 
 - Full spec: `VISION.md`. Read it before any design decision (not loaded automatically).
-- How we write code here: `docs/STANDARDS.md`. Read it before any code change.
+- How we write code here: before any code change, read `docs/STANDARDS.md` and load the
+  `coding-standards` skill. Run `/standards-review` before a commit.
 - Running record: `docs/PROGRESS.md` (`/kickoff` reads it).
 
 ## The two rules
@@ -36,10 +37,9 @@ after the spike.
 - All art original or CC0. No Nintendo assets, names or fonts.
 
 ## Current phase
-**Between phases.** Phases 0-2 (spike, Legibility, Parallel) are merged; the project was
-stabilized on 2026-12-15 (CI required on `main`). Next: the Promptopolis rename, then
-**Phase 3 — World** (character creation, real art, progression, building states, replay scrub).
-Pick with the user via `/kickoff`.
+**Between phases.** Phases 0-2 (spike, Legibility, Parallel) are done. Next: finish the
+Promptopolis rename, then **Phase 3 — World** (character creation, real art, progression,
+building states, replay scrub). Pick the task with the user via `/kickoff`.
 
 ## Session hygiene
 - `/kickoff` at the start of a session, `/wrap-up` at the end.
