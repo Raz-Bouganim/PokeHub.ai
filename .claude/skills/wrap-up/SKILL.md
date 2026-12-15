@@ -1,8 +1,10 @@
 ---
+name: wrap-up
 description: Capture and document the session before ending it
+disable-model-invocation: true
 ---
 
-End-of-session wrap-up for PokeHub. Work from the session we just had — don't ask me
+End-of-session wrap-up for Promptopolis (PokeHub). Work from the session we just had — don't ask me
 follow-up questions, and don't re-explore the codebase to reconstruct it.
 
 1. Re-read `docs/PROGRESS.md`.

@@ -1,8 +1,12 @@
-# PokeHub.ai
+# Promptopolis (formerly PokeHub)
 
 Desktop app that drives the user's own installed Claude Code and renders parallel agents
-as a Pokemon-style map. Full spec: @VISION.md — read it before any design decision.
-How we write the code in this repo: @docs/STANDARDS.md — follow it for any code change.
+as a Pokemon-style map. The product name is **Promptopolis**; code, package and repo still say
+PokeHub until the rename PR lands — use the new name in anything user-facing you write.
+
+- Full spec: `VISION.md`. Read it before any design decision (not loaded automatically).
+- How we write code here: `docs/STANDARDS.md`. Read it before any code change.
+- Running record: `docs/PROGRESS.md` (`/kickoff` reads it).
 
 ## The two rules
 1. **Every game element encodes real state.** No decoration that could be mistaken for
@@ -32,11 +36,10 @@ after the spike.
 - All art original or CC0. No Nintendo assets, names or fonts.
 
 ## Current phase
-**Phase 2 — Parallel.** Phase 1 (Legibility) and Phase 1.5 (coding-standards refactor —
-`docs/STANDARDS.md`) are done and merged. Now: N concurrent agents, subagent tethering
-(nesting made visible), town overview (the "am I done?" zoom), and a visible rate-limit
-budget. This is the core bet — parallel state at a glance beats N scrollbacks. Real art / UI
-polish is still Phase 3, not now.
+**Between phases.** Phases 0-2 (spike, Legibility, Parallel) are merged; the project was
+stabilized on 2026-12-15 (CI required on `main`). Next: the Promptopolis rename, then
+**Phase 3 — World** (character creation, real art, progression, building states, replay scrub).
+Pick with the user via `/kickoff`.
 
 ## Session hygiene
 - `/kickoff` at the start of a session, `/wrap-up` at the end.
@@ -48,4 +51,5 @@ polish is still Phase 3, not now.
 ## Working agreements
 - Don't start implementing until explicitly told to begin. A future-tense plan ("then we'll
   build X") is a roadmap, not a green light. When in doubt, ask.
-- Don't commit unless asked.
+- Don't commit unless asked. Never push to `main`: every change goes through a PR, and CI
+  (`npm run check` + `npm run build`) must pass before it can merge.

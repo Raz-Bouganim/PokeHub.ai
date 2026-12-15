@@ -1,8 +1,10 @@
 ---
-description: Start a PokeHub session with the right context and nothing more
+name: kickoff
+description: Start a Promptopolis session with the right context and nothing more
+disable-model-invocation: true
 ---
 
-Starting a PokeHub work session.
+Starting a Promptopolis (PokeHub) work session.
 
 1. Read `docs/PROGRESS.md`. Read `VISION.md` **only** if the task ahead needs a design
    decision — it is long, and CLAUDE.md already carries the rules.
