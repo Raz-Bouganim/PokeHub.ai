@@ -50,7 +50,7 @@ export function AgentList({
               className={styles.stopBtn}
               onClick={(e) => {
                 e.stopPropagation();
-                window.pokehub.stopAgent(a.id);
+                window.promptopolis.stopAgent(a.id);
               }}
             >
               stop

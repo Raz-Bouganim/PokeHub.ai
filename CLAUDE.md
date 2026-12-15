@@ -1,4 +1,4 @@
-# PokeHub.ai
+# Promptopolis
 
 Desktop app that drives the user's own installed Claude Code and renders parallel agents
 as a Pokemon-style map. Full spec: @VISION.md — read it before any design decision.
@@ -8,7 +8,7 @@ How we write the code in this repo: @docs/STANDARDS.md — follow it for any cod
 1. **Every game element encodes real state.** No decoration that could be mistaken for
    information. Reject any visual not backed by a real event or number.
 2. **Don't invent storage for what Claude Code already stores.** Roster = `.claude/agents/*.md`.
-   Projects = Claude Code's own history. Sessions = its session IDs. PokeHub is a lens, not a silo.
+   Projects = Claude Code's own history. Sessions = its session IDs. Promptopolis is a lens, not a silo.
 
 ## Architecture (non-negotiable)
 - `claude` child processes -> stream-json -> append-only event log (a FILE on disk, written by

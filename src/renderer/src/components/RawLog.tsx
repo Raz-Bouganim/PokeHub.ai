@@ -10,7 +10,7 @@
  */
 
 import { type CSSProperties, useState } from "react";
-import type { PokeHubEvent } from "../../../core/events.ts";
+import type { PromptopolisEvent } from "../../../core/events.ts";
 import { agentColor } from "../../../core/text/agent-color.ts";
 import type { AgentState } from "../../../core/world.ts";
 import { cx } from "../cx.ts";
@@ -18,7 +18,7 @@ import { AgentDot } from "./AgentDot.tsx";
 import styles from "./RawLog.module.css";
 
 interface RawLogProps {
-  log: readonly PokeHubEvent[];
+  log: readonly PromptopolisEvent[];
   agents: Readonly<Record<string, AgentState>>;
   selectedId: string | null;
   /** Display name of the selected agent, for the filter label. */
@@ -67,7 +67,7 @@ export function RawLog({ log, agents, selectedId, selectedName }: RawLogProps): 
   );
 }
 
-function summarize(e: PokeHubEvent): string {
+function summarize(e: PromptopolisEvent): string {
   switch (e.kind) {
     case "tool.started":
       return `${e.tool} ${JSON.stringify(e.input)}`;

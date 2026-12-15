@@ -8,9 +8,6 @@ Promptopolis runs entirely on your machine. It launches your own installed, alre
 `claude` and never sees, stores or proxies a credential. There is no server and no account.
 
 > Status: early development (Phase 2 of 4 done). Not packaged yet. Run it from source.
->
-> Promptopolis was called PokeHub during early development. The rename is in progress, so the
-> repo name, package name and some code and docs still say PokeHub.
 
 ## Run from source
 

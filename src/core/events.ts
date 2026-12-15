@@ -60,7 +60,7 @@ interface EventBase {
   /** ISO-8601, stamped by the writer. Never used as `now` by the reducer. */
   readonly ts: string;
   readonly source: EventSource;
-  /** PokeHub's stable id for the sprite. Survives session restarts. */
+  /** Promptopolis's stable id for the sprite. Survives session restarts. */
   readonly agentId: string;
   /** Claude Code's own session id, once known. */
   readonly sessionId: string | null;
@@ -82,7 +82,7 @@ export interface AgentSpawnedEvent extends EventBase {
    *  parent's process and is not separately gated. */
   readonly agentClass: string;
   readonly cwd: string;
-  /** Set only when this agent is a subagent: the PokeHub id of the agent that
+  /** Set only when this agent is a subagent: the Promptopolis id of the agent that
    *  dispatched it. The renderer tethers the child sprite to this parent and
    *  makes it follow. Absent for a composer-spawned roster agent. Deep nesting
    *  (a subagent spawning a subagent) tethers to the session root, not the
@@ -193,7 +193,7 @@ export interface AgentExitedEvent extends EventBase {
   readonly reason?: string;
 }
 
-export type PokeHubEvent =
+export type PromptopolisEvent =
   | AgentSpawnedEvent
   | SessionStartedEvent
   | AgentPromptEvent
@@ -208,4 +208,4 @@ export type PokeHubEvent =
   | RateLimitUpdatedEvent
   | AgentExitedEvent;
 
-export type EventKind = PokeHubEvent["kind"];
+export type EventKind = PromptopolisEvent["kind"];

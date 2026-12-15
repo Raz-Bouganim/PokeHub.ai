@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 
-import type { PokeHubBridge } from "../../shared/ipc.ts";
+import type { PromptopolisBridge } from "../../shared/ipc.ts";
 
 declare global {
   interface Window {
-    pokehub: PokeHubBridge;
+    promptopolis: PromptopolisBridge;
   }
 }

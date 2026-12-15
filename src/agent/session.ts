@@ -17,7 +17,7 @@
  */
 
 import { query, type CanUseTool } from "@anthropic-ai/claude-agent-sdk";
-import type { PokeHubEvent } from "../core/events.ts";
+import type { PromptopolisEvent } from "../core/events.ts";
 import { bashCommandAllowed, toolsForClass } from "../core/agent-class/registry.ts";
 import type { PermissionAsk, PermissionDecision } from "../shared/permissions.ts";
 import { EventLog } from "./event-log.ts";
@@ -37,7 +37,7 @@ export interface SpawnAgentOptions {
   /** The encounter screen. Defaults to allow-once when omitted. */
   requestPermission?: (ask: PermissionAsk) => Promise<PermissionDecision>;
   /** Called for every event as it is appended — the live feed for a renderer. */
-  onEvent?: (event: PokeHubEvent) => void;
+  onEvent?: (event: PromptopolisEvent) => void;
   /** Supply your own to share a stop signal; otherwise one is created and
    *  driven by `AgentHandle.stop()`. */
   abortController?: AbortController;
@@ -93,7 +93,7 @@ export function spawnAgent(opts: SpawnAgentOptions): AgentHandle {
   // the root, or a subagent (the SDK callback only gives us the tool-use id).
   const owners = toolCallOwners(opts.agentId, opts.name);
 
-  const emit = (draft: Parameters<typeof log.append>[0]): PokeHubEvent => {
+  const emit = (draft: Parameters<typeof log.append>[0]): PromptopolisEvent => {
     const event = log.append(draft);
     if (event.kind === "agent.session_started") sessionId = event.sessionId;
     else if (event.kind === "agent.prompt") lifecycle = "running";

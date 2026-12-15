@@ -31,7 +31,7 @@ describe("normalizeCwd", () => {
   });
 
   it("expands a leading ~/", () => {
-    expect(normalizeCwd("~/code/pokehub")).toBe(join(homedir(), "code/pokehub"));
+    expect(normalizeCwd("~/code/promptopolis")).toBe(join(homedir(), "code/promptopolis"));
   });
 
   it("leaves an absolute path untouched", () => {

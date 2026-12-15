@@ -1,20 +1,20 @@
 /**
  * Preload: the only bridge between renderer and main. Exposes a typed, minimal
- * surface on `window.pokehub` — no raw ipcRenderer, no Node in the renderer.
+ * surface on `window.promptopolis` — no raw ipcRenderer, no Node in the renderer.
  */
 
 import { contextBridge, ipcRenderer } from "electron";
-import type { PokeHubEvent } from "../core/events.ts";
+import type { PromptopolisEvent } from "../core/events.ts";
 import {
   IPC,
   type FollowUpRequest,
   type PermissionAnswer,
   type PermissionAskEnvelope,
-  type PokeHubBridge,
+  type PromptopolisBridge,
   type SpawnRequest,
 } from "../shared/ipc.ts";
 
-const bridge: PokeHubBridge = {
+const bridge: PromptopolisBridge = {
   spawnAgent: (req: SpawnRequest) => ipcRenderer.invoke(IPC.spawnAgent, req),
 
   stopAgent: (agentId: string) => ipcRenderer.send(IPC.stopAgent, { agentId }),
@@ -24,7 +24,7 @@ const bridge: PokeHubBridge = {
   worldSnapshot: () => ipcRenderer.invoke(IPC.worldSnapshot),
 
   onAgentEvent: (handler): (() => void) => {
-    const listener = (_e: unknown, event: PokeHubEvent): void => handler(event);
+    const listener = (_e: unknown, event: PromptopolisEvent): void => handler(event);
     ipcRenderer.on(IPC.agentEvent, listener);
     return () => ipcRenderer.off(IPC.agentEvent, listener);
   },
@@ -44,4 +44,4 @@ const bridge: PokeHubBridge = {
   answerPermission: (answer: PermissionAnswer) => ipcRenderer.send(IPC.permissionAnswer, answer),
 };
 
-contextBridge.exposeInMainWorld("pokehub", bridge);
+contextBridge.exposeInMainWorld("promptopolis", bridge);
