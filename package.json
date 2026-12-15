@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "main": "out/main/index.js",
+  "engines": {
+    "node": ">=22.6"
+  },
   "description": "A desktop app that drives the Claude Code you already have and renders parallel agents as a Pokemon-style map.",
   "scripts": {
     "dev": "electron-vite dev",
@@ -26,6 +29,8 @@
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^45.7.0",
+    "electron-vite": "^6.0.0",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -38,8 +43,6 @@
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.251",
-    "electron": "^45.0.0",
-    "electron-vite": "^6.0.0",
     "pixi.js": "^8.20.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

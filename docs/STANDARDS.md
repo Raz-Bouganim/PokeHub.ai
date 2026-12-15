@@ -218,9 +218,13 @@ Global error rules apply (typed results for expected failures, throw only for
   stylistic rules are tuned where the codebase has a deliberate idiom
   (`dot-notation` allows index-signature bracket access; `require-await` is off —
   `async` is used to pin a Promise return shape). `npm run lint`.
-- **`npm run check`** = `typecheck` + `lint` + `format:check` + `test`. Run it
-  before every commit. During the Phase 1.5 refactor, rules pending a later
-  slice sit at `"warn"` (they don't fail `check`); Slice 8 promotes the last of
-  them and adds `--max-warnings 0`. CI (Phase 4) runs `check`.
+- **`npm run check`** = `typecheck` + `lint` (`--max-warnings 0`) + `format:check`
+  + `test`. Run it before every commit. CI (`.github/workflows/ci.yml`) runs
+  `check` + `build` on Ubuntu and macOS for every PR and every push to `main`.
+- **Dependabot** (`.github/dependabot.yml`) opens one grouped minor/patch PR a
+  week for npm and one for GitHub Actions. Majors are ignored (upgraded by hand,
+  on purpose). The Agent SDK always gets its own PR, never grouped — its stream
+  shapes have surprised us before (see `PROGRESS.md` Gotchas), so verify each
+  bump with a real `npm run spike` before merging.
 - New runtime dependencies need a real justification — the $0 promise and the
   bundle size both matter. Dev dependencies: lighter bar, still deliberate.
