@@ -5,8 +5,14 @@ out/
 target/
 *.tsbuildinfo
 
-# PokeHub runtime: event logs are per-session and can get large
+# runtime event logs are per-session and can get large (.pokehub/ = logs from before the rename)
+.promptopolis/
 .pokehub/
+
+# local secrets (keep a committed .env.example for documentation)
+.env
+.env.*
+!.env.example
 
 # personal Claude Code settings (shared config lives in .claude/ and IS committed)
 .claude/settings.local.json
