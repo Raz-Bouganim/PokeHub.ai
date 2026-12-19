@@ -8,8 +8,9 @@ running record. This file is the "how to write the code" layer under all three.
 It changes only when a convention actually changes — not for status or notes.
 
 **General engineering standards — documentation, file size, reuse, abstraction,
-coupling, naming, errors — live in `~/.claude/CLAUDE.md` and the
-`coding-standards` skill, and apply here unedited.** This file records only what
+coupling, naming, errors — live in the repo's `coding-standards` skill
+(`.claude/skills/coding-standards/rules.md`, vendored from the global
+`~/.claude/CLAUDE.md`), and apply here unedited.** This file records only what
 is *specific to Promptopolis*, or where Promptopolis deliberately differs. Where the two
 conflict, this file wins. Run `/standards-review` before a commit.
 

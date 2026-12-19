@@ -1,5 +1,7 @@
 ---
+name: wrap-up
 description: Capture and document the session before ending it
+disable-model-invocation: true
 ---
 
 End-of-session wrap-up for Promptopolis. Work from the session we just had — don't ask me

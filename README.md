@@ -30,6 +30,10 @@ npm run spike -- --cwd <repo> --class Builder --prompt "…"   # headless pipeli
 - [`docs/STANDARDS.md`](docs/STANDARDS.md): how code in this repo is written.
 - [`docs/PROGRESS.md`](docs/PROGRESS.md): running record of what's done and what's next.
 
+## License
+
+[MIT](LICENSE) for the code. The Promptopolis name and logo are not covered by the license.
+
 ---
 
 Not affiliated with or endorsed by Nintendo, Game Freak or The Pokémon Company. All art is
